@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "description": "LUNCH",
+    "amount": 4
+  },
+  {
+    "id": 2,
+    "description": "LUNCH",
+    "amount": 4
+  },
+  {
+    "id": 5,
+    "description": "LUNCH",
+    "amount": 4
+  }
+]
