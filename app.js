@@ -44,6 +44,24 @@ function deletebyid(id){
     );
 }
 
+function listall(){
+  const expenses=getExpenses();
+  if(expenses.length==0){
+    console.log("No expenses found");
+    return;
+  } 
+  expenses.forEach(expense => {
+    console.log(`ID: ${expense.id}, Description: ${expense.description}, Amount: Rs.${expense.amount}`);
+  });
+}
+function sum(){
+  const expenses=getExpenses();
+  let t=0;
+  expenses.forEach(expense => {
+    t += expense.amount;
+  });
+  console.log(`Total expenses: Rs.${t}`);
+}
 program
   .name('expense-tracker')
   .description('A simple expense tracker')
@@ -68,7 +86,21 @@ program
   .action((option) => {
         deletebyid(option.id)
     })
-  .description('List all expenses')
+  .description('delete expenses')
     .version('1.0.0')
+program
+  .command('list')
+  .action(()=>{
+    listall();
+  }
+  )
+  .version('1.0.0')
+program
+  .command('summery')
+  .action(()=>{
+    sum();
+  }
+  )
+  .version('1.0.0')
 
 program.parse();
